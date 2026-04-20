@@ -1,15 +1,26 @@
 .exercise-library-page {
   max-width: 1200px;
   margin: 0 auto;
+  padding: var(--space-6);
+}
+
+.exercise-library-page .page-title {
+  font-size: clamp(1.7rem, 2.6vw, 2.35rem);
+  font-weight: 800;
+  color: var(--color-text);
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-6);
 }
 
 .library-filters {
   display: flex;
-  gap: 16px;
-  margin-bottom: 24px;
-  background-color: var(--surface-light);
-  padding: 16px;
-  border-radius: 8px;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+  background-color: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-soft);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
   flex-wrap: wrap;
 }
 
@@ -19,42 +30,69 @@
   min-width: 200px;
 }
 
+.library-filters .form-group label {
+  display: block;
+  margin-bottom: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.exercise-library-page .form-input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-text);
+  transition: border-color var(--duration-fast) var(--easing-standard), box-shadow var(--duration-fast) var(--easing-standard);
+}
+
+.exercise-library-page .form-input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 18%, transparent);
+}
+
 .exercise-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 20px;
+  gap: var(--space-4);
 }
 
 .exercise-card {
-  background-color: var(--surface);
-  border-radius: 8px;
-  padding: 20px;
-  box-shadow: var(--shadow-sm);
-  border: 1px solid var(--border-color);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background-color: var(--color-bg-elevated);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--color-border);
+  transition: transform var(--duration-fast) var(--easing-standard), box-shadow var(--duration-fast) var(--easing-standard), border-color var(--duration-fast) var(--easing-standard);
 }
 
 .exercise-card:hover {
   transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-hover);
+  border-color: color-mix(in srgb, var(--color-accent) 38%, var(--color-border));
 }
 
 .exercise-card h3 {
   margin-top: 0;
-  margin-bottom: 12px;
-  color: var(--text-primary);
+  margin-bottom: var(--space-3);
+  color: var(--color-text);
   font-size: 1.2rem;
 }
 
 .exercise-badges {
   display: flex;
-  gap: 8px;
+  gap: var(--space-2);
   flex-wrap: wrap;
 }
 
 .badge {
   padding: 4px 10px;
-  border-radius: 20px;
+  border-radius: var(--radius-pill);
   font-size: 0.8rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -62,11 +100,21 @@
 }
 
 .badge-muscle {
-  background-color: rgba(67, 97, 238, 0.15);
-  color: var(--primary-color);
+  background-color: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  color: var(--color-accent);
 }
 
 .badge-equipment {
-  background-color: rgba(58, 12, 163, 0.15);
-  color: var(--secondary-color);
+  background-color: color-mix(in srgb, var(--color-accent-strong) 18%, transparent);
+  color: var(--color-accent-strong);
+}
+
+.exercise-library-page .empty-state {
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 768px) {
+  .exercise-library-page {
+    padding: var(--space-4);
+  }
 }

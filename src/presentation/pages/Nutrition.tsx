@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { CalendarDays, ChartNoAxesCombined, ChartPie } from 'lucide-react';
 import { useNutrition } from '../../application/nutrition/NutritionContext';
 import { format } from 'date-fns';
 import { v4 as uuidv4 } from 'uuid';
@@ -106,17 +107,17 @@ const Nutrition = () => {
           <h2 className="section-title">Nutrition Overview</h2>
           <div className="stats-grid">
             <div className="stat-card">
-              <div className="stat-icon">📊</div>
+              <div className="stat-icon" aria-hidden="true"><ChartPie size={20} /></div>
               <div className="stat-label">Total Calories</div>
               <div className="stat-number">{nutritionMetrics.totalCalories}</div>
             </div>
             <div className="stat-card">
-              <div className="stat-icon">📈</div>
+              <div className="stat-icon" aria-hidden="true"><ChartNoAxesCombined size={20} /></div>
               <div className="stat-label">Average Daily Calories</div>
               <div className="stat-number">{nutritionMetrics.averageCalories}</div>
             </div>
             <div className="stat-card">
-              <div className="stat-icon">📅</div>
+              <div className="stat-icon" aria-hidden="true"><CalendarDays size={20} /></div>
               <div className="stat-label">Days Tracked</div>
               <div className="stat-number">{nutritionMetrics.daysTracked}</div>
             </div>

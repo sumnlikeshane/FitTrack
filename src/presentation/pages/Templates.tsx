@@ -1,6 +1,7 @@
 import { useWorkoutTemplate } from '../../application/workoutTemplate/WorkoutTemplateContext';
 import './Templates.css';
 import { useNavigate } from 'react-router-dom';
+import { Trash2 } from 'lucide-react';
 
 const Templates = () => {
   const { templates, deleteTemplate } = useWorkoutTemplate();
@@ -8,7 +9,7 @@ const Templates = () => {
 
   return (
     <div className="templates-page">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div className="templates-header">
         <h1 className="page-title">Workout Templates</h1>
         <button 
           className="button button-primary" 
@@ -18,7 +19,7 @@ const Templates = () => {
         </button>
       </div>
 
-      <div className="templates-grid">
+      <div className={`templates-grid ${templates.length === 0 ? 'templates-grid-empty' : ''}`}>
         {templates.length > 0 ? (
           templates.map((template) => (
             <div key={template.id} className="template-card">
@@ -32,18 +33,19 @@ const Templates = () => {
               </ul>
               <div className="template-actions">
                 <button
-                  className="button button-icon"
-                  style={{ color: 'var(--danger-color)' }}
+                  className="button button-icon template-delete-button"
                   onClick={() => deleteTemplate(template.id)}
                   title="Delete Template"
                 >
-                  🗑️
+                  <Trash2 size={16} aria-hidden="true" />
                 </button>
               </div>
             </div>
           ))
         ) : (
-          <p className="empty-state">No templates saved yet. Create a routine in the Workout Log and save it!</p>
+          <div className="templates-empty-state">
+            <p className="empty-state">No templates saved yet. Create a routine in the Workout Log and save it!</p>
+          </div>
         )}
       </div>
     </div>

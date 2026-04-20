@@ -4,6 +4,7 @@ import { useWorkoutTemplate } from '../../application/workoutTemplate/WorkoutTem
 import { useExercise } from '../../application/exercise/ExerciseContext';
 import { format } from 'date-fns';
 import { v4 as uuidv4 } from 'uuid';
+import { Plus, Trash2 } from 'lucide-react';
 import { Exercise } from '../../domain/entities';
 import './WorkoutLog.css';
 
@@ -26,6 +27,8 @@ const WorkoutLog = () => {
   const [showSuggestions, setShowSuggestions] = useState({ active: false, index: -1 });
   const [templateName, setTemplateName] = useState('');
   const [isSavingTemplate, setIsSavingTemplate] = useState(false);
+  const [statusMessage, setStatusMessage] = useState('');
+  const [statusType, setStatusType] = useState<'success' | 'error' | ''>('');
 
   const sortedWorkouts = getSortedWorkouts();
 
@@ -71,20 +74,24 @@ const WorkoutLog = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setStatusMessage('');
+    setStatusType('');
 
     if (isSavingTemplate) {
       if (!templateName.trim()) {
-        alert('Please enter a routine name.');
+        setStatusType('error');
+        setStatusMessage('Enter a routine name before saving.');
         return;
       }
       try {
         await addTemplate(templateName, exercises);
-        const savedName = templateName;
         setIsSavingTemplate(false);
         setTemplateName('');
-        alert(`Routine "${savedName}" saved to database successfully!`);
+        setStatusType('success');
+        setStatusMessage('Routine saved successfully.');
       } catch {
-        alert('❌ Failed to save routine. Make sure the backend server is running.');
+        setStatusType('error');
+        setStatusMessage('Unable to save the routine right now. Check the backend connection and try again.');
       }
       return;
     }
@@ -100,6 +107,8 @@ const WorkoutLog = () => {
     };
     await addWorkout(workout);
     setExercises([{ name: '', sets: 3, reps: 10, weight: 0 }]);
+    setStatusType('success');
+    setStatusMessage('Workout logged successfully.');
   };
 
   const loadTemplate = (e: React.ChangeEvent<HTMLSelectElement>) => {
@@ -127,10 +136,10 @@ const WorkoutLog = () => {
 
   return (
     <div className="workout-log-page">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div className="workout-log-header">
         <h1 className="page-title">Workout Log</h1>
         {templates.length > 0 && (
-          <select onChange={loadTemplate} className="form-input" style={{ width: '200px' }}>
+          <select onChange={loadTemplate} className="form-input routine-select">
             <option value="">Load Routine...</option>
             {templates.map(t => (
               <option key={t.id} value={t.id}>{t.name}</option>
@@ -141,6 +150,12 @@ const WorkoutLog = () => {
 
       <div className="workout-form-container">
         <form onSubmit={handleSubmit} className="workout-form">
+          {statusMessage && (
+            <div className={`inline-status ${statusType}`} role="status" aria-live="polite">
+              {statusMessage}
+            </div>
+          )}
+
           {exercises.map((exercise, index) => (
             <div key={index} className="exercise-form-row">
               <div className="form-group">
@@ -219,14 +234,14 @@ const WorkoutLog = () => {
                   onClick={() => handleRemoveExercise(index)}
                   aria-label="Remove exercise"
                 >
-                  🗑️
+                  <Trash2 size={16} aria-hidden="true" />
                 </button>
               )}
             </div>
           ))}
 
           {isSavingTemplate && (
-            <div className="form-group" style={{ marginTop: '16px', maxWidth: '300px' }}>
+            <div className="form-group template-name-group">
               <label htmlFor="template-name">Routine Name</label>
               <input
                 id="template-name"
@@ -239,15 +254,15 @@ const WorkoutLog = () => {
             </div>
           )}
 
-          <div className="form-actions" style={{ marginTop: '20px' }}>
+          <div className="form-actions form-actions-row">
             <button
               type="button"
               className="button button-secondary"
               onClick={handleAddExercise}
             >
-              ➕ Add Exercise
+              <Plus size={16} aria-hidden="true" /> Add Exercise
             </button>
-            <div style={{ display: 'flex', gap: '8px' }}>
+            <div className="action-button-group">
               {!isSavingTemplate ? (
                 <button 
                   type="button" 

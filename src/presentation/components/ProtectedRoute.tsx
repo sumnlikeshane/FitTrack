@@ -12,8 +12,8 @@ const ProtectedRoute = ({ children }: { children: ReactNode }) => {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: '#1a202c',
-        color: '#fff',
+        background: 'var(--color-bg)',
+        color: 'var(--color-text)',
         fontSize: '1.1rem'
       }}>
         Loading...

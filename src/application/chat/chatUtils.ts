@@ -1,6 +1,12 @@
 export const sanitizeChatInput = (input: string): string => {
-  return input
-    .replace(/[\u0000-\u001F\u007F]/g, ' ')
+  const withoutControlChars = Array.from(input)
+    .map((char) => {
+      const code = char.charCodeAt(0);
+      return (code <= 31 || code === 127) ? ' ' : char;
+    })
+    .join('');
+
+  return withoutControlChars
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, 1000);

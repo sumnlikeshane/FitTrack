@@ -1,150 +1,249 @@
 .personal-bests-page {
-  padding: 2rem;
-  max-width: 1200px;
+  padding: var(--space-6);
+  max-width: 1240px;
   margin: 0 auto;
 }
 
-.page-title {
-  font-size: 2rem;
-  font-weight: 700;
-  color: #2d3748;
-  margin-bottom: 2rem;
+.personal-bests-page .page-header {
+  margin-bottom: var(--space-6);
+}
+
+.personal-bests-page .page-title {
+  font-size: clamp(1.7rem, 2.6vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  margin-bottom: var(--space-2);
+}
+
+.page-subtitle {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
 }
 
 .personal-bests-container {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
-  margin-top: 2rem;
+  grid-template-columns: minmax(280px, 360px) 1fr;
+  gap: var(--space-6);
+  align-items: start;
 }
 
 .personal-bests-form-container {
-  background: var(--bg-secondary);
-  padding: 1.5rem;
-  border-radius: 12px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background: var(--color-bg-elevated);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-soft);
+  position: sticky;
+  top: calc(76px + var(--space-4));
 }
 
-.section-title {
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: #2d3748;
-  margin-bottom: 1.5rem;
+.personal-bests-page .section-title {
+  font-size: 1.15rem;
+  font-weight: 650;
+  color: var(--color-text);
+  margin-bottom: var(--space-5);
 }
 
 .personal-bests-form {
   display: grid;
-  gap: 1rem;
+  gap: var(--space-3);
 }
 
 .form-group {
   display: grid;
-  gap: 0.5rem;
+  gap: var(--space-2);
 }
 
 .form-group label {
-  color: var(--text-secondary);
-  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .form-input {
-  padding: 0.75rem;
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
-  background: var(--bg-primary);
-  color: var(--text-primary);
-  font-size: 1rem;
-  transition: border-color 0.2s ease;
+  padding: 11px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 0.95rem;
+  transition: border-color var(--duration-fast) var(--easing-standard), box-shadow var(--duration-fast) var(--easing-standard);
 }
 
 .form-input:focus {
   outline: none;
-  border-color: var(--accent-color);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 14%, transparent);
 }
 
 .button {
-  padding: 0.5rem 1rem;
-  border-radius: 4px;
-  font-weight: 500;
+  padding: 11px 14px;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: transform var(--duration-fast) var(--easing-standard), box-shadow var(--duration-fast) var(--easing-standard);
   border: none;
 }
 
 .button-primary {
-  background-color: #4299e1;
-  color: white;
+  background: linear-gradient(132deg, var(--color-accent), var(--color-accent-strong));
+  color: #ffffff;
 }
 
 .button-primary:hover {
-  background-color: #3182ce;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--color-accent) 16%, transparent);
 }
 
 .personal-bests-list-container {
-  background: var(--bg-secondary);
-  padding: 1.5rem;
-  border-radius: 12px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background: var(--color-bg-elevated);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-soft);
 }
 
-.table-container {
-  overflow-x: auto;
-  margin-top: 1rem;
+.personal-bests-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
 }
 
-.personal-bests-table {
+.section-meta {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.personal-bests-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-4);
+}
+
+.personal-best-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-bg-elevated) 96%, transparent), var(--color-bg-elevated));
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  padding: var(--space-5);
+  box-shadow: var(--shadow-soft);
+  transition: transform var(--duration-fast) var(--easing-standard), border-color var(--duration-fast) var(--easing-standard), box-shadow var(--duration-fast) var(--easing-standard);
+}
+
+.personal-best-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto auto 0;
   width: 100%;
-  border-collapse: collapse;
-  margin-top: 1rem;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-strong));
 }
 
-.personal-bests-table th,
-.personal-bests-table td {
-  padding: 0.75rem;
-  text-align: left;
-  border-bottom: 1px solid var(--border-color);
+.personal-best-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--color-accent) 30%, var(--color-border));
+  box-shadow: var(--shadow-hover);
 }
 
-.personal-bests-table th {
-  background: var(--bg-primary);
-  color: var(--text-secondary);
-  font-weight: 500;
+.personal-best-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: var(--space-3);
 }
 
-.personal-bests-table tr:last-child td {
-  border-bottom: none;
+.personal-best-card-top h3 {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.personal-best-icon {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  flex-shrink: 0;
+}
+
+.personal-best-weight {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  min-height: 96px;
+  padding: var(--space-5) 0 var(--space-4);
+}
+
+.personal-best-value {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  color: var(--color-text);
+}
+
+.personal-best-unit {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.personal-best-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.personal-best-date {
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
+}
+
+.personal-best-status {
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
 }
 
 .empty-state {
   text-align: center;
-  color: var(--text-secondary);
-  padding: 2rem;
+  color: var(--color-text-muted);
+  padding: var(--space-10);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
 }
 
-/* Responsive Design */
 @media (max-width: 768px) {
   .personal-bests-page {
-    padding: 1rem;
+    padding: var(--space-4);
   }
 
   .personal-bests-container {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+    gap: var(--space-4);
   }
 
   .personal-bests-form-container,
   .personal-bests-list-container {
-    padding: 1rem;
+    padding: var(--space-4);
   }
 
-  .form-input {
-    padding: 0.5rem;
-  }
-
-  .personal-bests-table th,
-  .personal-bests-table td {
-    padding: 0.5rem;
-    font-size: 0.9rem;
+  .personal-bests-form-container {
+    position: static;
   }
 }
 
@@ -153,25 +252,11 @@
     padding: 0.5rem;
   }
 
-  .page-title {
-    font-size: 1.5rem;
+  .personal-best-card {
+    padding: var(--space-4);
   }
 
-  .section-title {
-    font-size: 1.25rem;
+  .personal-best-weight {
+    min-height: 84px;
   }
-
-  .form-group label {
-    font-size: 0.8rem;
-  }
-
-  .form-input {
-    font-size: 0.9rem;
-  }
-
-  .personal-bests-table th,
-  .personal-bests-table td {
-    padding: 0.5rem;
-    font-size: 0.8rem;
-  }
-} 
+}

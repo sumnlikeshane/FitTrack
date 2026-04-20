@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { usePersonalBest } from '../../application/personalBest/PersonalBestContext';
 import { format } from 'date-fns';
+import { Trophy } from 'lucide-react';
 import './PersonalBests.css';
 
 const PersonalBests = () => {
@@ -26,7 +27,12 @@ const PersonalBests = () => {
 
   return (
     <div className="personal-bests-page">
-      <h1 className="page-title">Personal Bests</h1>
+      <div className="page-header">
+        <div>
+          <h1 className="page-title">Personal Bests</h1>
+          <p className="page-subtitle">Track your top lifts as individual stats cards, not a data table.</p>
+        </div>
+      </div>
 
       <div className="personal-bests-container">
         <div className="personal-bests-form-container">
@@ -65,27 +71,37 @@ const PersonalBests = () => {
         </div>
 
         <div className="personal-bests-list-container">
-          <h2 className="section-title">Your Personal Bests</h2>
+          <div className="personal-bests-list-header">
+            <h2 className="section-title">Your Personal Bests</h2>
+            <span className="section-meta">{rankedPersonalBests.length} tracked lifts</span>
+          </div>
+
           {rankedPersonalBests.length > 0 ? (
-            <div className="table-container">
-              <table className="personal-bests-table">
-                <thead>
-                  <tr>
-                    <th>Exercise</th>
-                    <th>Weight (kg)</th>
-                    <th>Date Achieved</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {rankedPersonalBests.map((pb) => (
-                      <tr key={`${pb.exerciseName}-${pb.date}`}>
-                        <td>{pb.exerciseName}</td>
-                        <td>{pb.weight}</td>
-                        <td>{format(new Date(pb.date), 'MMM d, yyyy')}</td>
-                      </tr>
-                    ))}
-                </tbody>
-              </table>
+            <div className="personal-bests-grid">
+              {rankedPersonalBests.map((pb) => {
+                return (
+                  <article key={`${pb.exerciseName}-${pb.date}`} className="personal-best-card">
+                    <div className="personal-best-card-top">
+                      <h3>{pb.exerciseName}</h3>
+                      <span className="personal-best-icon" aria-hidden="true">
+                        <Trophy size={16} />
+                      </span>
+                    </div>
+
+                    <div className="personal-best-weight">
+                      <span className="personal-best-value">{pb.weight}</span>
+                      <span className="personal-best-unit">kg</span>
+                    </div>
+
+                    <div className="personal-best-footer">
+                      <span className="personal-best-date">
+                        {format(new Date(pb.date), 'MMM d, yyyy')}
+                      </span>
+                      <span className="personal-best-status">Current PR</span>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           ) : (
             <p className="empty-state">No personal bests recorded yet.</p>

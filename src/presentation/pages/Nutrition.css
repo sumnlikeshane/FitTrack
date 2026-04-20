@@ -2,136 +2,147 @@
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 2rem;
+  padding: var(--space-6);
 }
 
-.page-title {
-  font-size: 2rem;
-  font-weight: 700;
-  color: #2d3748;
-  margin-bottom: 2rem;
+.nutrition-page .page-title {
+  font-size: clamp(1.7rem, 2.6vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  margin-bottom: var(--space-6);
 }
 
 .nutrition-container {
   display: grid;
   grid-template-columns: 1fr 2fr;
-  gap: 2rem;
+  gap: var(--space-6);
+}
+
+.nutrition-form-container,
+.nutrition-stats-container,
+.nutrition-history-container {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: var(--space-6);
 }
 
 .nutrition-form-container {
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  padding: 2rem;
   height: fit-content;
 }
 
-.section-title {
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: #2d3748;
-  margin-bottom: 1.5rem;
+.nutrition-stats-container {
+  margin-bottom: var(--space-6);
+}
+
+.nutrition-history-container {
+  grid-column: 1 / -1;
+}
+
+.nutrition-page .section-title {
+  font-size: 1.2rem;
+  font-weight: 650;
+  color: var(--color-text);
+  margin-bottom: var(--space-5);
 }
 
 .nutrition-form {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: var(--space-5);
 }
 
-.form-group {
+.nutrition-page .form-group {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--space-2);
 }
 
-.form-group label {
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: #4a5568;
+.nutrition-page .form-group label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
 }
 
-.form-input {
-  padding: 0.5rem;
-  border: 1px solid #e2e8f0;
-  border-radius: 4px;
-  font-size: 1rem;
-  transition: border-color 0.2s;
+.nutrition-page .form-input {
+  padding: 11px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  background: var(--color-bg);
+  color: var(--color-text);
+  transition: border-color var(--duration-fast) var(--easing-standard), box-shadow var(--duration-fast) var(--easing-standard);
 }
 
-.form-input:focus {
+.nutrition-page .form-input:focus {
   outline: none;
-  border-color: #4299e1;
-  box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 18%, transparent);
 }
 
-.button {
-  padding: 0.5rem 1rem;
-  border-radius: 4px;
-  font-weight: 500;
+.nutrition-page .button {
+  padding: 11px 14px;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: transform var(--duration-fast) var(--easing-standard), box-shadow var(--duration-fast) var(--easing-standard);
   border: none;
 }
 
-.button-primary {
-  background-color: #4299e1;
-  color: white;
+.nutrition-page .button-primary {
+  background: linear-gradient(132deg, var(--color-accent), var(--color-accent-strong));
+  color: #ffffff;
 }
 
-.button-primary:hover {
-  background-color: #3182ce;
-}
-
-.nutrition-stats-container {
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  padding: 2rem;
-  margin-bottom: 2rem;
+.nutrition-page .button-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px color-mix(in srgb, var(--color-accent) 24%, transparent);
 }
 
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
 }
 
-.stat-card {
-  background: #f7fafc;
-  border-radius: 8px;
-  padding: 1.5rem;
+.nutrition-page .stat-card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
   text-align: center;
-  transition: transform 0.2s;
+  transition: transform var(--duration-fast) var(--easing-standard), box-shadow var(--duration-fast) var(--easing-standard);
 }
 
-.stat-card:hover {
+.nutrition-page .stat-card:hover {
   transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
 }
 
-.stat-icon {
-  font-size: 2rem;
-  margin-bottom: 0.5rem;
+.nutrition-page .stat-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-accent);
+  margin-bottom: var(--space-2);
 }
 
-.stat-label {
-  font-size: 0.875rem;
-  color: #4a5568;
-  margin-bottom: 0.5rem;
+.nutrition-page .stat-label {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-2);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
-.stat-number {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #2d3748;
-}
-
-.nutrition-history-container {
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  padding: 2rem;
-  grid-column: 1 / -1;
+.nutrition-page .stat-number {
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  font-weight: 800;
+  color: var(--color-text);
 }
 
 .table-container {
@@ -145,26 +156,27 @@
 
 .nutrition-table th,
 .nutrition-table td {
-  padding: 1rem;
+  padding: var(--space-3);
   text-align: left;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
 }
 
 .nutrition-table th {
   font-weight: 600;
-  color: #4a5568;
-  background-color: #f7fafc;
+  color: var(--color-text-muted);
+  background-color: var(--color-bg);
 }
 
-.empty-state {
+.nutrition-page .empty-state {
   text-align: center;
-  color: #718096;
-  padding: 2rem;
+  color: var(--color-text-muted);
+  padding: var(--space-8);
 }
 
 @media (max-width: 768px) {
   .nutrition-page {
-    padding: 1rem;
+    padding: var(--space-4);
   }
 
   .nutrition-container {
@@ -178,6 +190,6 @@
   .nutrition-form-container,
   .nutrition-stats-container,
   .nutrition-history-container {
-    padding: 1.5rem;
+    padding: var(--space-4);
   }
-} 
+}

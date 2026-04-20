@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
+import { MessageSquare, X } from 'lucide-react';
 import { ChatStrategy } from '../../application/chat/ChatStrategy';
 import { createChatStrategy } from '../../application/chat/createChatStrategy';
 import { AppLogger } from '../../application/common/AppLogger';
@@ -63,7 +64,7 @@ export const ChatWindow = () => {
         onClick={() => setIsOpen(!isOpen)}
         aria-label={isOpen ? 'Close chat' : 'Open chat'}
       >
-        {isOpen ? '×' : '💬'}
+        {isOpen ? <X size={20} /> : <MessageSquare size={20} />}
       </button>
 
       {isOpen && (
@@ -78,14 +79,14 @@ export const ChatWindow = () => {
               onClick={() => setIsOpen(false)}
               aria-label="Close chat"
             >
-              ×
+              <X size={18} />
             </button>
           </div>
 
           <div className="messages-container">
             {messages.length === 0 && (
               <div className="welcome-message">
-                <h4>Welcome to TreyniAI! 👋</h4>
+                <h4>Welcome to TreyniAI</h4>
                 <p>I'm your personal fitness assistant. Ask me anything about:</p>
                 <ul>
                   <li>Workout routines</li>
