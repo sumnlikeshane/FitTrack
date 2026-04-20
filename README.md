@@ -35,7 +35,7 @@ FitTrack expects environment variables for the frontend and backend.
   - `DATABASE_URL` (recommended) **or** `PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD`, `PGDATABASE`
   - `JWT_SECRET`
 - **Frontend (Vite)**: create `.env` at repo root
-  - `VITE_API_BASE_URL` (example: `http://localhost:3001`)
+  - `VITE_API_BASE_URL` (example: `http://localhost:3001` or `https://fittrack-3fwt.onrender.com`; `/api` is appended automatically if omitted)
   - `VITE_CHAT_STRATEGY` (example: `gemini` or `mock`)
 
 ### ▶️ Run

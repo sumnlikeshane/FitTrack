@@ -77,6 +77,20 @@ app.post('/api/auth/login', async (req, res) => {
   }
 });
 
+// ─── Chat Endpoint (public) ───────────────────────────────────────────────────
+app.post('/api/chat', async (req, res) => {
+  const message = typeof req.body?.message === 'string' ? req.body.message.trim() : '';
+
+  if (!message) {
+    return res.status(400).json({ error: 'Message is required.' });
+  }
+
+  // Safe default server response until provider-backed chat is wired.
+  return res.json({
+    reply: `I heard you: "${message}". I can help with workouts, nutrition, recovery, and consistency planning.`,
+  });
+});
+
 // ─── Exercise Definitions (protected but not user-scoped) ─────────────────────
 app.get('/api/exercises', authMiddleware, async (req, res) => {
   try {

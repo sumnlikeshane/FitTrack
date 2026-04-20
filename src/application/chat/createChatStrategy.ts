@@ -2,6 +2,7 @@ import { ChatStrategy } from './ChatStrategy';
 import { FallbackChatStrategy } from './FallbackChatStrategy';
 import { GeminiStrategy } from './GeminiStrategy';
 import { MockStrategy } from './MockStrategy';
+import { buildApiUrl } from '../../infrastructure/api/apiClient';
 
 export const createChatStrategy = (): ChatStrategy => {
   const mode = String(import.meta.env.VITE_CHAT_STRATEGY ?? '').toLowerCase();
@@ -11,5 +12,5 @@ export const createChatStrategy = (): ChatStrategy => {
   }
 
   // GeminiStrategy calls the backend endpoint; provider keys must remain server-side.
-  return new FallbackChatStrategy(new GeminiStrategy('/api/chat'), new MockStrategy());
+  return new FallbackChatStrategy(new GeminiStrategy(buildApiUrl('/chat')), new MockStrategy());
 };
